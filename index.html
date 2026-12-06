@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="xmas">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -738,6 +738,101 @@
       .btn-gradient, .btn-ghost { width: auto; }
       .btn-ghost { padding: 13px 40px; }
     }
+  
+    /* ===== CHRISTMAS THEME START (remove class="xmas" from <html> to switch off) ===== */
+    .xmas-greet { display: none; }
+    html.xmas .xmas-greet {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 7px 16px;
+      border-radius: 999px; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.03em; color: #fff;
+      background: linear-gradient(135deg, #c41e3a, #8f1328); border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 6px 20px rgba(196,30,58,0.35);
+    }
+    /* twinkling string lights under the header */
+    html.xmas nav::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -15px; height: 15px; pointer-events: none;
+      background:
+        linear-gradient(#2b2b2b, #2b2b2b) 0 0 / 100% 2px no-repeat,
+        radial-gradient(circle at 50% 9px, #ff3b3b 0 4px, transparent 5px) 0 0 / 88px 15px repeat-x,
+        radial-gradient(circle at 50% 9px, #ffd23f 0 4px, transparent 5px) 22px 0 / 88px 15px repeat-x,
+        radial-gradient(circle at 50% 9px, #2ecc71 0 4px, transparent 5px) 44px 0 / 88px 15px repeat-x,
+        radial-gradient(circle at 50% 9px, #3aa0ff 0 4px, transparent 5px) 66px 0 / 88px 15px repeat-x;
+      filter: drop-shadow(0 0 4px rgba(255,255,255,0.6)); animation: xTwinkle 1.5s ease-in-out infinite alternate;
+    }
+    @keyframes xTwinkle { from { opacity: 0.55; } to { opacity: 1; } }
+    /* festive colours */
+    html.xmas .grad { background-image: linear-gradient(90deg, #ffe27a, #ff7b7b); }
+    html.xmas .btn-gradient { background: linear-gradient(135deg, #c41e3a, #1f8a4c); box-shadow: 0 8px 24px rgba(196,30,58,0.35); }
+    html.xmas footer { border-top: 6px solid; border-image: repeating-linear-gradient(135deg, #c41e3a 0 14px, #ffffff 14px 28px) 6; }
+    /* snow */
+    #xmasSnow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 900; }
+    #xmasToggle {
+      position: fixed; left: 16px; bottom: 16px; z-index: 950; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.5); background: rgba(196,30,58,0.92); color: #fff; font-size: 1.15rem;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.3); line-height: 1;
+    }
+    #xmasToggle[aria-pressed="false"] { background: rgba(60,60,60,0.85); opacity: 0.8; }
+    @media (prefers-reduced-motion: reduce) { html.xmas nav::after { animation: none; } #xmasSnow, #xmasToggle { display: none; } }
+
+    /* santa sleigh, baubles, snow ridge */
+    .xmas-santa { position: fixed; top: 100px; left: 0; z-index: 920; pointer-events: none; font-size: 46px; line-height: 1; white-space: nowrap;
+      transform: translateX(100vw); will-change: transform; animation: xSanta 30s linear 3s infinite; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+    @keyframes xSanta { 0% { transform: translateX(100vw); } 45%, 100% { transform: translateX(-120%); } }
+    .xs-bob { display: inline-flex; align-items: center; gap: 2px; animation: xBob 2.2s ease-in-out infinite; }
+    @keyframes xBob { 0%, 100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(-14px) rotate(-2deg); } }
+    .xs-sled { position: relative; display: inline-block; }
+    .xs-sled i { position: absolute; left: 18%; top: -42%; font-size: 0.72em; font-style: normal; }
+    .xs-ho { position: absolute; top: -34px; left: 20%; padding: 3px 10px; border-radius: 12px; background: #fff; color: #c41e3a;
+      font: 800 0.78rem/1.2 'Plus Jakarta Sans', Arial, sans-serif; box-shadow: 0 3px 10px rgba(0,0,0,0.25); }
+    .xs-trail { font-size: 0.45em; letter-spacing: 6px; margin-left: 6px; animation: xTwinkle 0.9s ease-in-out infinite alternate; }
+    .xmas-bauble { position: absolute; top: 100%; margin-top: 13px; width: 2px; height: 14px; background: rgba(255,255,255,0.65);
+      transform-origin: top center; animation: xSwing 3s ease-in-out infinite; pointer-events: none; z-index: 1; }
+    .xmas-bauble::after { content: ''; position: absolute; left: 50%; top: 100%; width: 20px; height: 22px; margin-left: -10px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff 0 8%, var(--bc, #c41e3a) 11% 100%); box-shadow: 0 3px 8px rgba(0,0,0,0.35); }
+    @keyframes xSwing { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-8deg); } }
+    html.xmas #home { position: relative; }
+    .xmas-snowline { position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; pointer-events: none; z-index: 3;
+      background: radial-gradient(circle at 22px 26px, #fff 0 22px, transparent 23px) 0 0 / 44px 26px repeat-x;
+      filter: drop-shadow(0 -3px 4px rgba(0,0,0,0.12)); }
+    html.xmas-paused .xmas-santa, html.xmas-paused .xmas-bauble { display: none; }
+    @media (max-width: 640px) { .xmas-santa { font-size: 32px; top: 92px; } .xmas-bauble.xb1, .xmas-bauble.xb3, .xmas-bauble.xb5 { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .xmas-santa, .xmas-bauble { display: none; } }
+    .xmas-santa svg { width: 310px; height: auto; display: block; overflow: visible; flex: none; }
+    .xs-ho { left: 50%; top: -30px; }
+    .xs-rd { transform-box: fill-box; transform-origin: center; animation: xGallop 0.5s ease-in-out infinite alternate; }
+    .xs-rd2 { animation-delay: -0.25s; }
+    @keyframes xGallop { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-4px) rotate(1.5deg); } }
+    .xs-sp { animation: xTwinkle 0.8s ease-in-out infinite alternate; }
+    @media (max-width: 640px) { .xmas-santa svg { width: 210px; } .xs-ho { font-size: 0.66rem; top: -24px; } }
+    /* winter-night village scene */
+    .xmas-snowline { display: none; }
+    .xmas-night { position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background: linear-gradient(180deg, rgba(6,20,52,0.6), rgba(10,40,90,0.14) 38%, rgba(0,0,0,0) 70%); }
+    .xmas-night::after { content: ''; position: absolute; inset: 0; animation: xTwinkle 2.2s ease-in-out infinite alternate;
+      background:
+        radial-gradient(1.6px 1.6px at 8% 14%, #fff 50%, transparent 52%), radial-gradient(1.2px 1.2px at 19% 8%, #fff 50%, transparent 52%),
+        radial-gradient(1.8px 1.8px at 31% 20%, #fff 50%, transparent 52%), radial-gradient(1.2px 1.2px at 46% 10%, #fff 50%, transparent 52%),
+        radial-gradient(1.6px 1.6px at 58% 17%, #fff 50%, transparent 52%), radial-gradient(1.2px 1.2px at 71% 9%, #fff 50%, transparent 52%),
+        radial-gradient(1.8px 1.8px at 83% 19%, #fff 50%, transparent 52%), radial-gradient(1.4px 1.4px at 93% 12%, #fff 50%, transparent 52%); }
+    .xmas-scene { position: absolute; left: 0; right: 0; bottom: -1px; height: 150px; pointer-events: none; z-index: 3; }
+    .xmas-scene svg { width: 100%; height: 100%; display: block; }
+    html.xmas footer { position: relative; }
+    .xmas-scene.xs-foot { bottom: calc(100% + 6px); height: 90px; }
+    .xs-glow { animation: xGlow 2.4s ease-in-out infinite alternate; }
+    @keyframes xGlow { from { opacity: 0.55; } to { opacity: 1; } }
+    .xs-win { animation: xFlick 3s ease-in-out infinite alternate; }
+    @keyframes xFlick { from { opacity: 0.7; } to { opacity: 1; } }
+    @media (max-width: 640px) { .xmas-scene { height: 110px; } .xmas-scene.xs-foot { height: 70px; } }
+    @media (prefers-reduced-motion: reduce) { .xs-glow, .xs-win, .xmas-night::after { animation: none; } }
+    /* music button */
+    #xmasMusic { position: fixed; left: 66px; bottom: 16px; z-index: 950; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.5); background: rgba(31,138,76,0.95); color: #fff; font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3); line-height: 1; animation: xPulse 1.6s ease-out infinite; }
+    #xmasMusic.played { animation: none; }
+    #xmasMusic[aria-pressed="false"] { background: rgba(60,60,60,0.85); }
+    @keyframes xPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); } 100% { box-shadow: 0 0 0 16px rgba(255,255,255,0); } }
+      overflow: hidden; border: 2px solid #ffd23f; background: #000; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+      background: rgba(0,0,0,0.65); color: #fff; font-size: 0.85rem; line-height: 1; }
+    /* ===== CHRISTMAS THEME END ===== */
   </style>
 </head>
 <body>
@@ -777,7 +872,8 @@
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow"><div class="eyebrow-dot"></div>Global Logistics Network · 180+ Countries</div>
+    <div class="xmas-greet">🎄 Merry Christmas &amp; Happy New Year from SwiftAxis 🎅</div>
+      <div class="hero-eyebrow"><div class="eyebrow-dot"></div>Global Logistics Network · 180+ Countries</div>
     <h1>
       Move Cargo<br>
       <span class="grad" id="tw-wrap"><span id="tw"></span><span class="typewriter-cursor"></span></span>
@@ -1469,6 +1565,141 @@ async function submitContact(){
     showToast('Network error. Please check your connection.',true);
   }
 }
+</script>
+<script>
+/* CHRISTMAS SNOW START */
+(function(){
+  if(!document.documentElement.classList.contains('xmas')) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.createElement('canvas'); c.id='xmasSnow'; c.setAttribute('aria-hidden','true'); document.body.appendChild(c);
+  var b=document.createElement('button'); b.id='xmasToggle'; b.type='button'; b.title='Snow on/off'; b.setAttribute('aria-label','Toggle snow'); b.textContent='\u2744\uFE0F'; document.body.appendChild(b);
+  var x=c.getContext('2d'), W=0, H=0, fl=[], on=true, raf=0;
+  try{ on = localStorage.getItem('xmasSnow')!=='off'; }catch(e){}
+  function size(){
+    var d=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+    c.width=W*d; c.height=H*d; x.setTransform(d,0,0,d,0,0);
+    var n=Math.max(25,Math.min(90,Math.round(W/16))); fl=[];
+    for(var i=0;i<n;i++) fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.8,s:0.4+Math.random()*1.1,d:Math.random()*6.28,a:0.5+Math.random()*0.5});
+  }
+  function tick(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){ var f=fl[i]; f.y+=f.s; f.d+=0.01; f.x+=Math.sin(f.d)*0.5;
+      if(f.y>H+5){ f.y=-5; f.x=Math.random()*W; } if(f.x>W+5) f.x=-5; if(f.x<-5) f.x=W+5;
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fillStyle='rgba(255,255,255,'+f.a+')'; x.fill(); }
+    raf=requestAnimationFrame(tick);
+  }
+  function start(){ cancelAnimationFrame(raf); if(on&&!document.hidden) raf=requestAnimationFrame(tick); }
+  function sync(){ b.setAttribute('aria-pressed',on); document.documentElement.classList.toggle('xmas-paused',!on); if(!on){ cancelAnimationFrame(raf); x.clearRect(0,0,W,H); } else start(); }
+  b.addEventListener('click',function(){ on=!on; try{ localStorage.setItem('xmasSnow',on?'on':'off'); }catch(e){} sync(); });
+  document.addEventListener('visibilitychange',function(){ if(on) start(); });
+  addEventListener('resize',size);
+  /* Santa's sleigh */
+  var sa=document.createElement('div'); sa.className='xmas-santa'; sa.setAttribute('aria-hidden','true');
+  sa.innerHTML='<div class="xs-bob"><svg viewBox="0 0 440 130" xmlns="http://www.w3.org/2000/svg"><defs><g id="rd"><path d="M52 80L30 92M58 82L42 98M88 80L106 92M82 82L96 98" stroke="#6b4423" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="70" cy="70" rx="30" ry="13" fill="#8a5a33"/><ellipse cx="64" cy="77" rx="18" ry="5" fill="#c89b6a" opacity=".6"/><path d="M46 62L36 42L26 46L38 68Z" fill="#8a5a33"/><ellipse cx="24" cy="44" rx="11" ry="7" transform="rotate(-20 24 44)" fill="#8a5a33"/><ellipse cx="14" cy="49" rx="7" ry="5" fill="#9b6a3f"/><circle cx="8" cy="50" r="6" fill="#ff3b3b" opacity=".35"/><circle cx="8" cy="50" r="3.4" fill="#ff3b3b"/><circle cx="24" cy="42" r="1.7" fill="#1a1a1a"/><path d="M26 36L22 20M22 26L14 22M24 30L32 22M28 35L36 24L34 14" stroke="#5b3a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="101" cy="66" rx="5" ry="4" fill="#fff"/><path d="M47 62Q52 72 56 82" stroke="#c41e3a" stroke-width="3" fill="none"/><circle cx="50" cy="70" r="2.6" fill="#ffd23f"/></g></defs><g class="xs-rd"><use href="#rd" transform="translate(0,8)"/></g><g class="xs-rd xs-rd2"><use href="#rd" transform="translate(86,0)"/></g><path d="M150 66Q205 80 256 77" stroke="#f2c94c" stroke-width="1.8" fill="none"/><path d="M206 118Q198 118 198 106M206 118H360" stroke="#d4a72c" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M226 112V118M340 112V118" stroke="#d4a72c" stroke-width="3"/><ellipse cx="350" cy="64" rx="18" ry="22" fill="#b98b4e"/><path d="M343 44q7-8 14 0" stroke="#7a5527" stroke-width="3" fill="none"/><rect x="322" y="82" width="18" height="16" fill="#2ecc71"/><rect x="329" y="82" width="4" height="16" fill="#ffd23f"/><rect x="338" y="76" width="16" height="16" fill="#3aa0ff"/><rect x="344" y="76" width="4" height="16" fill="#fff"/><ellipse cx="288" cy="76" rx="22" ry="28" fill="#d62839"/><rect x="268" y="80" width="40" height="6" fill="#222"/><rect x="282" y="79" width="9" height="8" fill="#ffd23f"/><path d="M276 64Q262 72 254 78" stroke="#d62839" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="252" cy="79" r="6" fill="#fff"/><circle cx="286" cy="38" r="15" fill="#f5c9a1"/><path d="M271 38Q270 66 286 68Q302 66 301 38Q286 48 271 38Z" fill="#fff"/><ellipse cx="286" cy="43" rx="10" ry="4" fill="#fff"/><circle cx="281" cy="40" r="3" fill="#e8967f"/><circle cx="279" cy="35" r="1.6" fill="#222"/><circle cx="291" cy="35" r="1.6" fill="#222"/><path d="M276 31Q279 29 282 31M288 31Q291 29 294 31" stroke="#fff" stroke-width="2" fill="none"/><path d="M270 30Q276 6 298 8Q318 12 324 36Q304 20 270 30Z" fill="#d62839"/><rect x="268" y="26" width="36" height="9" rx="4.5" fill="#fff"/><circle cx="324" cy="38" r="6.5" fill="#fff"/><path d="M222 82Q224 116 252 116H346Q362 116 364 98L366 82Z" fill="#b3202f"/><path d="M222 82H366" stroke="#ffd23f" stroke-width="4"/><path d="M352 82Q380 78 378 106M222 82Q206 80 208 66" stroke="#b3202f" stroke-width="7" fill="none" stroke-linecap="round"/><g class="xs-sp"><circle cx="392" cy="70" r="3" fill="#fff"/><circle cx="408" cy="88" r="2.4" fill="#ffd23f"/><circle cx="420" cy="60" r="2" fill="#fff"/><circle cx="430" cy="82" r="3" fill="#ffd23f"/><path d="M398 100l2-5 2 5 5 2-5 2-2 5-2-5-5-2z" fill="#fff"/></g></svg><b class="xs-ho">Ho ho ho!</b></div>';
+  document.body.appendChild(sa);
+  /* swinging baubles under the header */
+  var nav=document.getElementById('nav'), cols=['#e63946','#ffd23f','#3aa0ff','#2ecc71','#e63946','#ffd23f'];
+  if(nav){ for(var k=0;k<6;k++){ var bb=document.createElement('span'); bb.className='xmas-bauble xb'+k;
+    bb.style.left=(10+k*16)+'%'; bb.style.setProperty('--bc',cols[k]); bb.style.animationDelay=(-k*0.6)+'s'; nav.appendChild(bb); } }
+  /* snowy ridge at the bottom of the hero */
+  var dv=document.createElement('div'); dv.innerHTML='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="xg"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient><g id="xt"><path d="M0 0L-22 44H22Z" fill="#1f6b45"/><path d="M0 22L-30 78H30Z" fill="#1b5e3d"/><path d="M0 52L-38 112H38Z" fill="#17513a"/><path d="M0 0L-9 18Q0 12 9 18Z M0 22L-13 44Q0 36 13 44Z M0 52L-17 80Q0 70 17 80Z" fill="#fff"/><rect x="-6" y="112" width="12" height="10" fill="#6b4423"/><circle cx="-8" cy="40" r="3" fill="#e63946"/><circle cx="9" cy="66" r="3" fill="#ffd23f"/><circle cx="-14" cy="88" r="3" fill="#e63946"/><circle cx="16" cy="100" r="3" fill="#ffd23f"/><path d="M0-8l3 7h7l-5 5 2 7-7-4-7 4 2-7-5-5h7z" fill="#ffd23f"/></g><g id="xl"><circle cx="0" cy="-95" r="30" fill="url(#xg)" class="xs-glow"/><rect x="-2" y="-90" width="4" height="90" fill="#1d1d1d"/><rect x="-7" y="-104" width="14" height="15" rx="3" fill="#1d1d1d"/><rect x="-4.5" y="-101" width="9" height="10" fill="#ffe9a6"/><circle cx="0" cy="-50" r="9" fill="none" stroke="#1f6b45" stroke-width="4"/><path d="M0-50l-10-6v12zM0-50l10-6v12z" fill="#d62839"/><circle cx="0" cy="-50" r="3" fill="#b3202f"/><rect x="-6" y="-4" width="12" height="4" fill="#1d1d1d"/></g><g id="xb"><rect x="-19" y="-24" width="38" height="5" fill="#8a5a33"/><rect x="-19" y="-16" width="38" height="5" fill="#8a5a33"/><rect x="-19" y="-6" width="38" height="4" fill="#a06b3b"/><path d="M-16-24V4M16-24V4" stroke="#1d1d1d" stroke-width="3"/></g><g id="xh"><rect x="-34" y="-50" width="68" height="50" fill="#a4442f"/><rect x="14" y="-84" width="10" height="24" fill="#6b2d22"/><path d="M-40-50L0-86L40-50Z" fill="#6b2d22"/><path d="M-40-50L0-86L40-50L32-50L0-78L-32-50Z" fill="#fff"/><rect x="-26" y="-38" width="14" height="16" fill="#ffd36b" class="xs-win"/><rect x="12" y="-38" width="14" height="16" fill="#ffd36b" class="xs-win"/><rect x="-6" y="-24" width="12" height="24" fill="#4a2a1a"/><circle cx="0" cy="-30" r="5" fill="none" stroke="#1f6b45" stroke-width="2.5"/></g><g id="xr"><rect x="-10" y="-14" width="20" height="14" fill="#d62839"/><rect x="-2" y="-14" width="4" height="14" fill="#ffd23f"/><path d="M0-14q-8-8-10-2zM0-14q8-8 10-2z" fill="#ffd23f"/></g><g id="xn"><rect x="-10" y="-14" width="20" height="14" fill="#2e9e5b"/><rect x="-2" y="-14" width="4" height="14" fill="#fff"/><path d="M0-14q-8-8-10-2zM0-14q8-8 10-2z" fill="#fff"/></g><g id="xp"><ellipse cx="0" cy="-8" rx="7" ry="10" fill="#7a4a24"/><path d="M-5-12l5 4 5-4M-6-6l6 4 6-4M-4 0l4 3 4-3" stroke="#4e2f14" stroke-width="1.5" fill="none"/></g><g id="xy"><path d="M0 0q-12-4-16 4q10 2 16-4zM0 0q12-4 16 4q-10 2-16-4z" fill="#1f6b45"/><circle cx="-2" cy="-2" r="3" fill="#e63946"/><circle cx="3" cy="-1" r="3" fill="#e63946"/></g></defs></svg>'; document.body.appendChild(dv.firstChild);
+  var hm=document.getElementById('home'); if(hm){ var nt=document.createElement('div'); nt.className='xmas-night'; hm.appendChild(nt);
+    var sn=document.createElement('div'); sn.className='xmas-scene'; sn.innerHTML='<svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 160Q200 148 420 158T800 156T1200 150V200H0Z" fill="#dfe9f7"/><use href="#xh" transform="translate(110,172) scale(1)"/><use href="#xh" transform="translate(235,172) scale(0.75)"/><use href="#xh" transform="translate(965,172) scale(0.75)"/><use href="#xh" transform="translate(1090,172) scale(1)"/><use href="#xt" transform="translate(40,48) scale(1)"/><use href="#xt" transform="translate(170,85) scale(0.7)"/><use href="#xt" transform="translate(330,66) scale(0.85)"/><use href="#xt" transform="translate(870,72) scale(0.8)"/><use href="#xt" transform="translate(1040,91) scale(0.65)"/><use href="#xt" transform="translate(1170,54) scale(0.95)"/><use href="#xl" transform="translate(430,172) scale(1)"/><use href="#xl" transform="translate(600,172) scale(0.75)"/><use href="#xl" transform="translate(770,172) scale(1)"/><use href="#xb" transform="translate(500,172) scale(1)"/><use href="#xb" transform="translate(700,172) scale(1)"/><path d="M0 172Q200 164 420 173T800 172T1200 166V200H0Z" fill="#fff"/><use href="#xr" transform="translate(565,176) scale(1)"/><use href="#xn" transform="translate(590,177) scale(1)"/><use href="#xr" transform="translate(612,176) scale(0.8)"/><use href="#xp" transform="translate(400,180) scale(1)"/><use href="#xp" transform="translate(820,181) scale(1)"/><use href="#xp" transform="translate(250,181) scale(1)"/><use href="#xy" transform="translate(470,182) scale(1)"/><use href="#xy" transform="translate(745,182) scale(1)"/><use href="#xy" transform="translate(60,183) scale(1)"/></svg>'; hm.appendChild(sn); }
+  var ft=document.querySelector('footer'); if(ft){ var fs=document.createElement('div'); fs.className='xmas-scene xs-foot'; fs.innerHTML='<svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 160Q200 148 420 158T800 156T1200 150V200H0Z" fill="#dfe9f7"/><use href="#xh" transform="translate(110,172) scale(1)"/><use href="#xh" transform="translate(235,172) scale(0.75)"/><use href="#xh" transform="translate(965,172) scale(0.75)"/><use href="#xh" transform="translate(1090,172) scale(1)"/><use href="#xt" transform="translate(40,48) scale(1)"/><use href="#xt" transform="translate(170,85) scale(0.7)"/><use href="#xt" transform="translate(330,66) scale(0.85)"/><use href="#xt" transform="translate(870,72) scale(0.8)"/><use href="#xt" transform="translate(1040,91) scale(0.65)"/><use href="#xt" transform="translate(1170,54) scale(0.95)"/><use href="#xl" transform="translate(430,172) scale(1)"/><use href="#xl" transform="translate(600,172) scale(0.75)"/><use href="#xl" transform="translate(770,172) scale(1)"/><use href="#xb" transform="translate(500,172) scale(1)"/><use href="#xb" transform="translate(700,172) scale(1)"/><path d="M0 172Q200 164 420 173T800 172T1200 166V200H0Z" fill="#fff"/><use href="#xr" transform="translate(565,176) scale(1)"/><use href="#xn" transform="translate(590,177) scale(1)"/><use href="#xr" transform="translate(612,176) scale(0.8)"/><use href="#xp" transform="translate(400,180) scale(1)"/><use href="#xp" transform="translate(820,181) scale(1)"/><use href="#xp" transform="translate(250,181) scale(1)"/><use href="#xy" transform="translate(470,182) scale(1)"/><use href="#xy" transform="translate(745,182) scale(1)"/><use href="#xy" transform="translate(60,183) scale(1)"/></svg>'; ft.appendChild(fs); }
+  size(); sync();
+})();
+/* CHRISTMAS SNOW END */
+</script>
+<script>
+/* CHRISTMAS MUSIC START: plays christmas.m4a (your song, same folder as index.html); starts on the visitor's first tap/click/key.
+   If the file cannot load, it falls back to carols on a synthesised acoustic guitar. */
+(function(){
+  if(!document.documentElement.classList.contains('xmas')) return;
+  var SONGS=[
+   {n:'Jingle Bells',t:0.34,m:'E4,1 E4,1 E4,2 E4,1 E4,1 E4,2 E4,1 G4,1 C4,1.5 D4,.5 E4,4 F4,1 F4,1 F4,1.5 F4,.5 F4,1 E4,1 E4,1 E4,.5 E4,.5 E4,1 D4,1 D4,1 E4,1 D4,2 G4,2 E4,1 E4,1 E4,2 E4,1 E4,1 E4,2 E4,1 G4,1 C4,1.5 D4,.5 E4,4 F4,1 F4,1 F4,1 F4,1 F4,1 E4,1 E4,1 E4,1 G4,1 G4,1 F4,1 D4,1 C4,4 R,1'},
+   {n:'We Wish You a Merry Christmas',t:0.4,m:'G4,1 C5,1 C5,.5 D5,.5 C5,.5 B4,.5 A4,1 A4,1 A4,1 D5,1 D5,.5 E5,.5 D5,.5 C5,.5 B4,1 G4,1 G4,1 E5,1 E5,.5 F5,.5 E5,.5 D5,.5 C5,1 A4,1 G4,.5 G4,.5 A4,1 D5,1 B4,1 C5,2 R,1'},
+   {n:'Silent Night',t:0.42,m:'G4,1.5 A4,.5 G4,1 E4,3 G4,1.5 A4,.5 G4,1 E4,3 D5,2 D5,1 B4,3 C5,2 C5,1 G4,3 A4,2 A4,1 C5,1.5 B4,.5 A4,1 G4,1.5 A4,.5 G4,1 E4,3 A4,2 A4,1 C5,1.5 B4,.5 A4,1 G4,1.5 A4,.5 G4,1 E4,3 D5,2 D5,1 F5,1.5 D5,.5 B4,1 C5,3 E5,3 C5,1.5 G4,1.5 E4,1.5 G4,.5 F4,1 D4,1 C4,4 R,2'}
+  ];
+  var SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, AC=window.AudioContext||window.webkitAudioContext, ctx, master, bus, cache={}, tick, endAt=0, si=0;
+  var TRACK='christmas.m4a', mode='file', playing=false, stopped=false, armed=false, EV=['pointerdown','touchend','click','keydown'];
+  try{ stopped=sessionStorage.getItem('xmasMusic')==='off'; }catch(e){}
+  var audio=new Audio(); audio.src=TRACK; audio.loop=true; audio.preload='none'; audio.volume=0;
+  audio.addEventListener('error',function(){ if(mode==='file') mode='synth'; });
+  var btn=document.createElement('button'); btn.id='xmasMusic'; btn.type='button';
+  btn.setAttribute('aria-label','Play or stop Christmas music'); document.body.appendChild(btn);
+  function ui(on){ btn.setAttribute('aria-pressed',on); btn.textContent=on?'\uD83C\uDFB6':(stopped?'\uD83D\uDD07':'\uD83C\uDFB5'); btn.classList.toggle('played',on||stopped); btn.title=on?'Stop Christmas music':'Play Christmas music'; }
+
+  /* ---- acoustic nylon-string guitar (Karplus-Strong plucked string) ---- */
+  function pluck(m){
+    if(cache[m]) return cache[m];
+    var sr=ctx.sampleRate, f=440*Math.pow(2,(m-69)/12), N=Math.max(2,Math.round(sr/f)), len=Math.floor(sr*2.2), i, prev=0;
+    var b=ctx.createBuffer(1,len,sr), d=b.getChannelData(0);
+    for(i=0;i<N;i++){ prev=0.55*(Math.random()*2-1)+0.45*prev; d[i]=prev; }          /* soft pick burst */
+    var pp=Math.max(1,Math.round(N*0.18)); for(i=N-1;i>=pp;i--) d[i]-=0.6*d[i-pp];       /* pick position */
+    var dec=m<55?0.9985:(m<72?0.997:0.995);
+    for(i=N;i<len;i++) d[i]=dec*0.5*(d[i-N]+d[i-N+1]);                                   /* string loop */
+    var mx=0; for(i=0;i<len;i++) mx=Math.max(mx,Math.abs(d[i])); if(mx>0) for(i=0;i<len;i++) d[i]/=mx;
+    return (cache[m]=b);
+  }
+  function hit(m,t0,vol){
+    var s=ctx.createBufferSource(), g=ctx.createGain();
+    s.buffer=pluck(m); g.gain.setValueAtTime(vol,t0); g.gain.linearRampToValueAtTime(0.0001,t0+2.1);
+    s.connect(g); g.connect(bus); s.start(t0);
+  }
+  function parse(str){ return str.split(' ').map(function(p){ var a=p.split(','), n=a[0]; return [n==='R'?0:12*(parseInt(n.charAt(1),10)+1)+SEMI[n.charAt(0)], parseFloat(a[1])]; }); }
+  function playSong(){
+    var sg=SONGS[si], t=ctx.currentTime+0.2, n=parse(sg.m);
+    for(var i=0;i<n.length;i++){
+      if(n[i][0]){ var tt=t+Math.random()*0.012, v=0.5*(0.85+Math.random()*0.3);
+        hit(n[i][0],tt,v); if(n[i][1]>=1) hit(n[i][0]-12,tt+0.01,v*0.4); }
+      t+=n[i][1]*sg.t;
+    }
+    endAt=t+1.2;
+  }
+  function startSynth(){
+    if(!ctx) ctx=new AC(); if(ctx.resume) ctx.resume();
+    master=ctx.createGain(); master.gain.value=0.7; master.connect(ctx.destination);
+    bus=ctx.createGain();
+    var pk=ctx.createBiquadFilter(); pk.type='peaking'; pk.frequency.value=220; pk.gain.value=4; pk.Q.value=1;       /* guitar body warmth */
+    var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=4200;
+    bus.connect(pk); pk.connect(lp); lp.connect(master);
+    var cv=ctx.createConvolver(), L=Math.floor(ctx.sampleRate*1.8), ir=ctx.createBuffer(2,L,ctx.sampleRate), c, k;   /* small room echo */
+    for(c=0;c<2;c++){ var ch=ir.getChannelData(c); for(k=0;k<L;k++) ch[k]=(Math.random()*2-1)*Math.pow(1-k/L,2.5); }
+    cv.buffer=ir; var wet=ctx.createGain(); wet.gain.value=0.28; lp.connect(wet); wet.connect(cv); cv.connect(master);
+    playSong();
+    tick=setInterval(function(){ if(playing&&mode==='synth'&&ctx.state==='running'&&ctx.currentTime>=endAt){ si=(si+1)%SONGS.length; playSong(); } },400);
+  }
+  function stopSynth(){ clearInterval(tick); if(master){ master.gain.cancelScheduledValues(0); master.gain.value=0; master=null; } }
+
+  /* ---- start / stop ---- */
+  function arm(){ if(armed) return; armed=true; EV.forEach(function(e){ document.addEventListener(e,unlock,true); }); }
+  function disarm(){ armed=false; EV.forEach(function(e){ document.removeEventListener(e,unlock,true); }); }
+  function unlock(ev){ if(ev.target===btn) return; if(!playing&&!stopped) begin(true); }
+  function fadeIn(){ var v=0; audio.volume=0; var iv=setInterval(function(){ v+=0.05; audio.volume=Math.min(v,0.55); if(v>=0.55) clearInterval(iv); },150); }
+  function on(){ playing=true; disarm(); ui(true); if(mode==='file') fadeIn(); }
+  function begin(gesture){
+    if(playing) return;
+    if(mode==='file'){
+      var p=audio.play();
+      if(p&&p.then) p.then(on).catch(function(e){ if(e&&e.name==='NotAllowedError') arm(); else { mode='synth'; begin(gesture); } });
+      else on();
+    } else if(AC&&gesture){ startSynth(); on(); }
+    else arm();
+  }
+  function halt(){ playing=false; audio.pause(); stopSynth(); }
+  btn.addEventListener('click',function(){
+    if(playing){ halt(); stopped=true; try{ sessionStorage.setItem('xmasMusic','off'); }catch(e){} ui(false); }
+    else { stopped=false; try{ sessionStorage.removeItem('xmasMusic'); }catch(e){} begin(true); }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(!playing) return;
+    if(mode==='file'){ if(document.hidden) audio.pause(); else audio.play().catch(function(){}); }
+    else if(ctx){ if(document.hidden) ctx.suspend(); else ctx.resume(); }
+  });
+  ui(false);
+  if(!stopped) begin(false);
+})();
+/* CHRISTMAS MUSIC END */
 </script>
 </body>
 </html>
